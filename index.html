@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Navigation & Authentic Connection - Neurodivergent Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --sage-green: #87A878;
+            --earth-green: #6B8E23;
+            --warm-terracotta: #D2691E;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --cream: #FFF8E7;
+            --parchment: #F5E6D3;
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #87A87815 0%, #93C5FD15 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.25;
+            animation: float 25s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle1 {
+            width: 350px;
+            height: 350px;
+            background: var(--sage-green);
+            top: -100px;
+            right: -100px;
+        }
+
+        .bg-circle2 {
+            width: 400px;
+            height: 400px;
+            background: var(--calm-blue);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -8s;
+        }
+
+        .bg-circle3 {
+            width: 280px;
+            height: 280px;
+            background: var(--soft-purple);
+            top: 40%;
+            right: 15%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: var(--gradient-earth);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Archetypal Symbol */
+        .symbol {
+            font-size: 1.5rem;
+            color: var(--earth-green);
+            font-weight: normal;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-earth);
+            color: white;
+            border-color: transparent;
+        }
+
+        .nav-pill .symbol {
+            color: inherit;
+            font-size: 1.2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-earth);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-earth);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* Pass Banner */
+        .pass-banner {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--sage-green);
+            color: var(--slate);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Expandable Cards */
+        .expandable-section {
+            margin-bottom: 1.5rem;
+            border: 2px solid rgba(135, 168, 120, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .expandable-section:hover {
+            border-color: var(--sage-green);
+            box-shadow: 0 4px 15px rgba(135, 168, 120, 0.1);
+        }
+
+        .expandable-header {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .expandable-header:hover {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+        }
+
+        .expandable-header h3 {
+            color: var(--earth-green);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .expand-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--sage-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .expandable-section.open .expand-icon {
+            transform: rotate(45deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .expandable-section.open .expandable-content {
+            max-height: 2000px;
+        }
+
+        .expandable-inner {
+            padding: 1.5rem;
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        /* Discussion Prompts */
+        .prompt-box {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--warm-rose);
+        }
+
+        .prompt-box h4 {
+            color: var(--deep-teal);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-box p {
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* Text Areas */
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(135, 168, 120, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--sage-green);
+            box-shadow: 0 0 0 3px rgba(135, 168, 120, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-earth);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(135, 168, 120, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(135, 168, 120, 0.4);
+        }
+
+        /* List Styles */
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .styled-list li {
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .styled-list li:hover {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+        }
+
+        .styled-list li strong {
+            color: var(--earth-green);
+        }
+
+        .styled-list li .symbol {
+            font-size: 1.2rem;
+            min-width: 24px;
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 2px solid var(--primary-teal);
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Affirmation Box */
+        .affirmation-box {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--sage-green);
+            margin: 2rem 0;
+        }
+
+        .affirmation-box h3 {
+            color: var(--earth-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .affirmation-box p {
+            color: var(--earth-green);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Result Display */
+        .result-display {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            border: 2px solid var(--sage-green);
+            display: none;
+        }
+
+        .result-display.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-section {
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .result-section h4 {
+            color: var(--earth-green);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-pills { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Social Navigation & Authentic Connection</h1>
+            <p class="subtitle">Understanding Communication Differences & Building Genuine Relationships</p>
+        </div>
+
+        <!-- Pass Banner -->
+        <div class="pass-banner">
+            <strong>◈ Neurodivergent-Affirming Space:</strong> You can fidget, move, stim, take breaks, pass on any prompt, or participate however feels right for your nervous system. There's no "correct" way to be here.
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">
+                <span class="symbol">◉</span> Check-In
+            </button>
+            <button class="nav-pill" onclick="showPage(1)">
+                <span class="symbol">◬</span> Learning
+            </button>
+            <button class="nav-pill" onclick="showPage(2)">
+                <span class="symbol">◆</span> Discussion
+            </button>
+            <button class="nav-pill" onclick="showPage(3)">
+                <span class="symbol">✦</span> Takeaways
+            </button>
+            <button class="nav-pill" onclick="showPage(4)">
+                <span class="symbol">⬡</span> Resources
+            </button>
+        </div>
+
+        <!-- Page 0: Check-In -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2>
+                    <div class="icon">◉</div>
+                    Opening Check-In
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    Welcome! Before we begin, let's check in with where you're at today. For many neurodivergent folks, group settings themselves can be socially demanding, so know that whatever you're feeling is valid.
+                </p>
+
+                <div style="background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%); padding: 2rem; border-radius: 16px;">
+                    <h3 style="color: var(--earth-green); margin-bottom: 1.5rem;">Choose a check-in prompt:</h3>
+                    
+                    <div class="prompt-box">
+                        <h4><span class="symbol">⚬</span> Option 1: Social Battery Scale</h4>
+                        <p>How full is your social battery today? Rate from 1-10.</p>
+                        <textarea id="checkin1" placeholder="Reflect here..."></textarea>
+                    </div>
+
+                    <div class="prompt-box">
+                        <h4><span class="symbol">⚬</span> Option 2: Easy vs Hard</h4>
+                        <p>What's one social situation that feels easy for you, and one that feels hard?</p>
+                        <textarea id="checkin2" placeholder="Reflect here..."></textarea>
+                    </div>
+
+                    <div class="prompt-box">
+                        <h4><span class="symbol">⚬</span> Option 3: Energy Percentage</h4>
+                        <p>If your social energy were a battery right now, what percentage would it be at?</p>
+                        <textarea id="checkin3" placeholder="Reflect here..."></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 12px; border-left: 4px solid var(--sage-green);">
+                    <h4 style="color: var(--earth-green); margin-bottom: 0.75rem;">Today's Focus</h4>
+                    <p style="color: var(--slate); line-height: 1.7;">
+                        We're exploring social navigation and authentic connection. This isn't about learning "social skills" or fixing anything - it's about understanding why social interaction feels different for many neurodivergent people, and exploring what authentic connection looks like when we're not forcing ourselves to mask.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 1: Learning/Psychoeducation -->
+        <div class="page" id="page1">
+            <!-- Double Empathy Problem -->
+            <div class="card">
+                <h2>
+                    <div class="icon">⚌</div>
+                    The Double Empathy Problem
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    For decades, the narrative was that autistic and ADHD people lack social skills or empathy. New research reveals a different truth: it's a bidirectional communication mismatch between different neurotypes.
+                </p>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◬</span> What is the Double Empathy Problem?</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;"><strong>The Traditional View:</strong> Neurodivergent people have deficits in social understanding and empathy.</p>
+                            
+                            <p style="margin-bottom: 1rem;"><strong>The Reality:</strong> It's a <em>mutual</em> misunderstanding. Neurotypical people struggle just as much to understand neurodivergent communication, but because neurotypical people are the majority, their way is considered "normal."</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>The Research:</strong> Studies show that autistic people communicate effectively with other autistic people. The breakdown happens when different neurotypes try to connect without understanding each other's communication styles.</p>
+
+                            <div style="background: rgba(135, 168, 120, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--earth-green);">Key Insight:</strong> The problem isn't that neurodivergent people can't communicate - it's that we're navigating a world designed for neurotypical communication norms, and mutual understanding requires effort from BOTH sides.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◈</span> Real-World Examples</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <ul class="styled-list">
+                                <li>
+                                    <span class="symbol">◇</span>
+                                    <div>
+                                        <strong>Blunt honesty:</strong> Neurodivergent person values direct, truthful communication. Neurotypical person experiences this as rude or harsh. Neither is wrong - different cultural norms.
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="symbol">◇</span>
+                                    <div>
+                                        <strong>Hints and subtext:</strong> Neurotypical person gives subtle hints. Neurodivergent person misses them and is labeled "oblivious." But from neurodivergent perspective, why not just say what you mean?
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="symbol">◇</span>
+                                    <div>
+                                        <strong>Parallel conversation:</strong> Neurodivergent person shares related experience to show "I get it!" Neurotypical person thinks "Why are you making this about you?" Communication mismatch, not selfishness.
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="symbol">◇</span>
+                                    <div>
+                                        <strong>Special interests:</strong> Neurodivergent person shares passion deeply. Neurotypical person sees "dominating conversation." Neurodivergent intention: sharing joy and connecting through interests.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neurodivergent Communication Styles -->
+            <div class="card">
+                <h2>
+                    <div class="icon">◈</div>
+                    Neurodivergent Communication Style Differences
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    These are differences, not deficits. Neurodivergent ways of communicating are equally valid - they're just not the dominant culture's norm.
+                </p>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">△</span> Direct vs. Indirect Communication</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;"><strong>Neurodivergent Communication Style:</strong> Often prefer direct, literal communication. "Can you pass the salt?" means exactly that.</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>Neurotypical Communication Style:</strong> Often use hints, subtext, "reading between the lines." "It's cold in here" might mean "close the window."</p>
+
+                            <div style="background: rgba(147, 197, 253, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--deep-teal);">The Mismatch:</strong> Neither style is superior. Direct communication values clarity and honesty. Indirect communication values politeness and social cushioning. Both have merits. The problem is when one is assumed to be "the right way."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◐</span> Parallel vs. Reciprocal Conversation</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;"><strong>What It Looks Like:</strong> Friend shares struggle. Neurodivergent person responds: "Oh yeah, I struggle with that too! Last week I..."</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>Neurodivergent Intention:</strong> Building connection through shared experience - "I understand you because I've been there."</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>Common Neurotypical Interpretation:</strong> "You're making this about yourself / not really listening."</p>
+
+                            <div style="background: rgba(135, 168, 120, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--earth-green);">Reframe:</strong> This is a valid form of empathy. You're saying "You're not alone - I get it." The communication culture clash is that neurotypical norms expect sympathetic listening first, shared experience later.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">⧗</span> Processing Time Needs</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;">Many neurodivergent folks need processing time before responding. Silence isn't awkwardness or disinterest - it's thinking.</p>
+
+                            <ul class="styled-list">
+                                <li><span class="symbol">⚬</span> <div>Fast-paced conversation can be exhausting and makes it hard to formulate thoughtful responses</div></li>
+                                <li><span class="symbol">⚬</span> <div>Pauses feel comfortable to neurodivergent person, awkward to neurotypical person (another communication difference)</div></li>
+                                <li><span class="symbol">⚬</span> <div>Being interrupted while processing can completely derail the thought</div></li>
+                                <li><span class="symbol">⚬</span> <div>Written communication sometimes easier because it allows processing time</div></li>
+                            </ul>
+
+                            <div style="background: rgba(253, 164, 175, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--warm-rose);">Self-Advocacy Script:</strong> "I need a moment to process before I respond. Silence doesn't mean I'm not engaged - I'm thinking."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◎</span> Eye Contact & Sensory-Social Connection</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;"><strong>Common Neurodivergent Experience:</strong> Eye contact is uncomfortable, distracting, or even painful. Many neurodivergent people listen BETTER when not making eye contact.</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>Neurotypical Assumption:</strong> Lack of eye contact = not listening, being rude, hiding something</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>The Reality:</strong> For many neurodivergent people, forcing eye contact takes so much mental energy that they can't focus on what's being said. Looking away isn't avoidance - it's processing.</p>
+
+                            <div style="background: rgba(135, 168, 120, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--earth-green);">Additional Sensory Factors:</strong>
+                                <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                    <li>Physical proximity needs (personal space bubbles vary)</li>
+                                    <li>Touch in greetings (handshakes, hugs can be overwhelming)</li>
+                                    <li>Ambient noise making conversation difficult to process</li>
+                                    <li>Lighting and visual environment affecting ability to engage</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">✦</span> Special Interest Sharing</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem;"><strong>Neurodivergent Perspective:</strong> Sharing special interests is an act of generosity - "I'm sharing what brings me joy and inviting you into my world."</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>Common Neurotypical Interpretation:</strong> "They won't stop talking about this / dominating the conversation / not reading social cues"</p>
+
+                            <p style="margin-bottom: 1rem;"><strong>The Connection Opportunity:</strong> When neurodivergent person shares special interest, they're showing trust and offering intimacy through shared passion.</p>
+
+                            <div style="background: rgba(192, 132, 252, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                <strong style="color: var(--soft-purple);">Reframe:</strong> This is HOW many neurodivergent people connect. The neurotypical norm of broad, shallow small talk doesn't create connection for many neurodivergent folks. Deep-diving into interests does.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Masking -->
+            <div class="card">
+                <h2>
+                    <div class="icon">◭</div>
+                    Social Exhaustion & Masking
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    Many neurodivergent people learn to "mask" - suppress their natural communication style to fit neurotypical norms. This comes at a significant cost.
+                </p>
+
+                <div style="background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%); padding: 2rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Common Masking Behaviors:</h3>
+                    <ul class="styled-list">
+                        <li><span class="symbol">◇</span> <div>Forcing eye contact even though it's painful or distracting</div></li>
+                        <li><span class="symbol">◇</span> <div>Suppressing stimming in public spaces</div></li>
+                        <li><span class="symbol">◇</span> <div>Faking interest in small talk or topics you find boring</div></li>
+                        <li><span class="symbol">◇</span> <div>Laughing at jokes you don't understand or find funny</div></li>
+                        <li><span class="symbol">◇</span> <div>Monitoring your face/body language constantly</div></li>
+                        <li><span class="symbol">◇</span> <div>Hiding special interests because they're "too much"</div></li>
+                        <li><span class="symbol">◇</span> <div>Forcing yourself to attend social events when socially exhausted</div></li>
+                        <li><span class="symbol">◇</span> <div>Scripting conversations in advance to seem "normal"</div></li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>The Cost of Masking</h3>
+                    <p style="margin-bottom: 1rem;">Masking isn't just tiring - it has profound consequences:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><span class="symbol">◆</span> <strong>Exhaustion & Burnout:</strong> Constant performance is unsustainable</li>
+                        <li style="margin-bottom: 0.5rem;"><span class="symbol">◆</span> <strong>Identity Confusion:</strong> Losing touch with who you authentically are</li>
+                        <li style="margin-bottom: 0.5rem;"><span class="symbol">◆</span> <strong>Delayed Meltdowns:</strong> Holding it together in public, falling apart at home</li>
+                        <li style="margin-bottom: 0.5rem;"><span class="symbol">◆</span> <strong>Loneliness:</strong> People know your mask, not your real self</li>
+                        <li style="margin-bottom: 0.5rem;"><span class="symbol">◆</span> <strong>Mental Health Impact:</strong> Higher rates of anxiety, depression, suicidality</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%); border-radius: 16px;">
+                    <h3 style="color: var(--earth-green); margin-bottom: 1rem;">The Paradox of Masking</h3>
+                    <p style="color: var(--slate); line-height: 1.7; font-size: 1.05rem;">
+                        The more you mask to be liked, the less people actually know the real you. Authentic connection requires showing up as yourself - even though that feels vulnerable. The right people will appreciate your authentic communication style.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Authentic Connection -->
+            <div class="card">
+                <h2>
+                    <div class="icon">✦</div>
+                    What Authentic Connection Actually Looks Like
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    When we stop forcing ourselves into neurotypical social norms, authentic connection becomes possible. Here's what that can look like:
+                </p>
+
+                <ul class="styled-list">
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Quality over Quantity:</strong> A few deep relationships where you can be yourself, rather than many shallow connections where you're performing
+                        </div>
+                    </li>
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Parallel Play:</strong> Being together without needing constant interaction - comfortable silence, doing separate activities in same space
+                        </div>
+                    </li>
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Shared Interests as Bridges:</strong> Connecting through passions, special interests, or activities rather than small talk
+                        </div>
+                    </li>
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Communication Style Acceptance:</strong> People who appreciate your directness, your need for processing time, your way of showing care
+                        </div>
+                    </li>
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Permission to Regulate:</strong> Taking breaks, leaving early, communicating needs without apology
+                        </div>
+                    </li>
+                    <li>
+                        <span class="symbol">◈</span>
+                        <div>
+                            <strong>Different Expressions of Care:</strong> Showing love through actions, shared interests, or practical support rather than verbal affirmations or physical affection (if that's not your style)
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>Key Insight</h3>
+                    <p>The neurotypical way of socializing isn't the "right" way - it's just the dominant culture. Neurodivergent ways of connecting are equally valid. Authentic connection happens when both people honor each other's communication styles.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Large Group Discussion -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>
+                    <div class="icon">◆</div>
+                    Large Group Discussion
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    Let's process what we've learned together. Remember - you can share, or just listen. There's no pressure to participate verbally.
+                </p>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◬</span> Making Sense of Experiences</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"Did the double empathy problem concept land for anyone? Did it help make sense of past social struggles?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◈</span> Communication Style Recognition</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"Which communication style differences resonated most? (Direct vs indirect, parallel conversation, processing time, eye contact, etc.) How does understanding this shift how you see yourself?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◭</span> The Cost of Masking</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"For those willing to share - what does social masking cost you? Energy? Identity? Relationships? What would it feel like to drop some of those masks?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">⚌</span> What You Need From Others</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"What do you wish neurotypical people understood about how to connect with you? What accommodations would make socializing more accessible?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">◎</span> Finding Your People</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"Where or with whom have you felt LEAST need to mask? What was different about those relationships or environments? How can you create more of that in your life?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section" onclick="toggleSection(this)">
+                    <div class="expandable-header">
+                        <h3><span class="symbol">✦</span> Authentic Connection Vision</h3>
+                        <div class="expand-icon">+</div>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <p style="margin-bottom: 1rem; font-weight: 600; color: var(--deep-teal);">Discussion Question:</p>
+                            <p style="margin-bottom: 1rem;">"What would it look like for you to pursue authentic connection rather than forced social performance? What might you do differently?"</p>
+                            <textarea placeholder="Your thoughts or notes from this discussion..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Takeaways & Commitments -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>
+                    <div class="icon">✦</div>
+                    Key Takeaways & Personal Commitments
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.7;">
+                    Let's capture what you're taking away from today's session and any commitments you want to make to yourself.
+                </p>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--midnight); font-weight: 600;">
+                        <span class="symbol">◈</span> One thing I'm giving myself permission to do differently socially:
+                    </label>
+                    <textarea id="permission" placeholder="Example: I'm giving myself permission to leave events early without apologizing..."></textarea>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--midnight); font-weight: 600;">
+                        <span class="symbol">◭</span> One mask I'm experimenting with dropping:
+                    </label>
+                    <textarea id="unmask" placeholder="Example: Forcing eye contact when it makes me unable to process what people are saying..."></textarea>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--midnight); font-weight: 600;">
+                        <span class="symbol">◇</span> One boundary I want to communicate:
+                    </label>
+                    <textarea id="boundary" placeholder="Example: Asking people to text me instead of surprise phone calls..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="generateTakeaways()">Save My Takeaways</button>
+                </div>
+
+                <div id="takeawaysSummary" class="result-display">
+                    <!-- Summary will appear here -->
+                </div>
+            </div>
+
+            <!-- Closing Affirmation -->
+            <div class="affirmation-box">
+                <h3><span class="symbol">⟡</span> Social Self-Affirmation</h3>
+                <p>My communication style is valid.</p>
+                <p>Authentic connection happens when I stop performing.</p>
+                <p>I deserve relationships where I can be myself.</p>
+                <p>Social exhaustion is real, and rest is necessary.</p>
+                <p>There's nothing wrong with how my brain socializes.</p>
+            </div>
+        </div>
+
+        <!-- Page 4: Resources -->
+        <div class="page" id="page4">
+            <div class="card">
+                <h2>
+                    <div class="icon">⬡</div>
+                    Resources & Next Steps
+                </h2>
+                
+                <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%); border-radius: 12px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--earth-green); margin-bottom: 1rem;">Key Concepts From Today</h3>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none; padding: 0;">
+                        <li><span class="symbol">◬</span> <strong>Double Empathy Problem:</strong> Communication challenges are bidirectional, not neurodivergent deficits</li>
+                        <li><span class="symbol">◈</span> <strong>Communication Differences:</strong> Direct vs indirect, parallel conversation, processing time - all valid</li>
+                        <li><span class="symbol">◭</span> <strong>Masking Costs:</strong> Exhaustion, identity loss, need for authenticity to connect</li>
+                        <li><span class="symbol">✦</span> <strong>Authentic Connection:</strong> Quality over quantity, shared interests, acceptance of different styles</li>
+                    </ul>
+                </div>
+
+                <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(253, 164, 175, 0.05) 0%, rgba(192, 132, 252, 0.05) 100%); border-radius: 12px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem;">Between-Session Reflections <span style="font-size: 0.9rem; font-weight: normal;">(Optional - NOT Homework!)</span></h3>
+                    <ul style="color: var(--slate); line-height: 2; list-style: none; padding: 0;">
+                        <li><span class="symbol">◇</span> <strong>Notice:</strong> When are you masking this week? Just observe, no judgment</li>
+                        <li><span class="symbol">◇</span> <strong>Experiment:</strong> Try one small unmasking moment (not forcing eye contact, saying "I need processing time")</li>
+                        <li><span class="symbol">◇</span> <strong>Practice:</strong> Have one conversation using your natural neurodivergent communication style</li>
+                        <li><span class="symbol">◇</span> <strong>Journal:</strong> "If I fully believed my way of socializing was valid, what would I do differently?"</li>
+                    </ul>
+                </div>
+
+                <div style="padding: 1.5rem; background: white; border-radius: 12px; border-left: 4px solid var(--sage-green);">
+                    <h4 style="color: var(--earth-green); margin-bottom: 0.75rem;">Remember:</h4>
+                    <p style="color: var(--slate); line-height: 1.7;">
+                        You're not broken at socializing - you're navigating a world designed for a different neurotype. Authentic connection comes from finding people and spaces that appreciate your authentic communication style, not from forcing yourself to be someone you're not.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+            });
+            
+            pills.forEach((pill, index) => {
+                pill.classList.toggle('active', index === pageIndex);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Expandable Sections
+        function toggleSection(element) {
+            element.classList.toggle('open');
+        }
+
+        // Generate Takeaways Summary
+        function generateTakeaways() {
+            const permission = document.getElementById('permission').value;
+            const unmask = document.getElementById('unmask').value;
+            const boundary = document.getElementById('boundary').value;
+
+            if (!permission && !unmask && !boundary) {
+                alert('Please fill in at least one reflection to save your takeaways.');
+                return;
+            }
+
+            const summaryDiv = document.getElementById('takeawaysSummary');
+            summaryDiv.innerHTML = `
+                <h3 style="color: var(--earth-green); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="symbol">✦</span> Your Commitments
+                </h3>
+                
+                ${permission ? `
+                <div class="result-section">
+                    <h4><span class="symbol">◈</span> Permission I'm Giving Myself</h4>
+                    <p>${permission}</p>
+                </div>
+                ` : ''}
+                
+                ${unmask ? `
+                <div class="result-section">
+                    <h4><span class="symbol">◭</span> Mask I'm Experimenting With Dropping</h4>
+                    <p>${unmask}</p>
+                </div>
+                ` : ''}
+                
+                ${boundary ? `
+                <div class="result-section">
+                    <h4><span class="symbol">◇</span> Boundary I Want to Communicate</h4>
+                    <p>${boundary}</p>
+                </div>
+                ` : ''}
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%); border-radius: 12px;">
+                    <p style="color: var(--earth-green); font-weight: 600; text-align: center;">
+                        <span class="symbol">⟡</span> Every step toward authentic connection is an act of courage and self-respect.
+                    </p>
+                </div>
+            `;
+            
+            summaryDiv.classList.add('show');
+            summaryDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
